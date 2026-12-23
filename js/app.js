@@ -229,6 +229,7 @@ function converterView() {
     try { return convert({ v, u: from }, to).v; } catch { return NaN; }
   };
   const show = v => {
+    if (v === 0 && !!from.inv !== !!to.inv) return '–'; // 0 Liter auf 100 km hat keinen Kehrwert
     const r = converted(v);
     return Number.isFinite(r) ? quantity({ v: r, u: to }).slice(0, -to.sym.length - 1) : 'Zu groß';
   };
@@ -615,6 +616,9 @@ window.addEventListener('hashchange', () => {
     window.scrollTo(0, 0);
     if (route()[0] === 'menue') $('menu').querySelector('[aria-current]')?.focus({ focusVisible: false });
     else main.focus({ focusVisible: false });
+    // In langen Listen gleich zur gewählten Zeile springen.
+    const chosen = main.querySelector('.option:has(:checked)');
+    if (chosen && chosen.getBoundingClientRect().bottom > innerHeight - 160) chosen.scrollIntoView({ block: 'center' });
   }
 });
 wide.addEventListener('change', render);

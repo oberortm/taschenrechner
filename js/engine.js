@@ -81,8 +81,8 @@ export function convert(q, unit) {
   if (!q.u) return val(q.v, unit);
   if (q.u.dim !== unit.dim) throw new MathError('Einheiten passen nicht zusammen');
   if (q.u === unit) return val(q.v, unit);
-  const base = q.v * q.u.f + (q.u.o ?? 0);
-  return val(check((base - (unit.o ?? 0)) / unit.f), unit);
+  const base = q.u.inv ? q.u.f / q.v : q.v * q.u.f + (q.u.o ?? 0);
+  return val(check(unit.inv ? unit.f / base : (base - (unit.o ?? 0)) / unit.f), unit);
 }
 
 function add(a, b, sign) {
@@ -128,8 +128,10 @@ function factorial(q) {
 
 function call(name, q, rad) {
   if (name === 'abs') return val(Math.abs(q.v), q.u);
-  const x = plain(q);
-  const toRad = rad ? x : x * Math.PI / 180;
+  // sin(30°) gilt unabhängig davon, ob der Rechner auf Rad oder Deg steht.
+  const angle = q.u?.dim === 'winkel' && ['sin', 'cos', 'tan'].includes(name);
+  const x = angle ? q.v * q.u.f : plain(q);
+  const toRad = rad || angle ? x : x * Math.PI / 180;
   const fromRad = r => (rad ? r : r * 180 / Math.PI);
   const clean = r => (Math.abs(r) < 1e-15 ? 0 : r);
   switch (name) {

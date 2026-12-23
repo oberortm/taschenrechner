@@ -15,7 +15,7 @@ Ein minimalistischer Taschenrechner als Web-App, für Handy und Laptop. Gratis, 
 
 - **Rechner** mit Klammern, Cursor in der Eingabe und Ergebnis schon beim Tippen
 - **Wissenschaftlich** mit Winkelfunktionen, Logarithmen, Wurzeln, Fakultät und Speicher
-- **Umrechnen** von Währungen, Länge, Fläche, Volumen, Gewicht, Temperatur, Geschwindigkeit, Zeit, Datenmenge und Energie
+- **Umrechnen** in 33 Kategorien: Währungen, Länge, Gewicht, Temperatur und Verbrauch genauso wie Kraft, Druck, Leistung, Drehmoment, Spannung oder Dichte
 - **Notizblock**, der jede Zeile ausrechnet: `price = $8 * 5`, `fee = 8%`, `fee on price in EUR`
 - **Verlauf** ohne feste Grenze
 - Zahlenformat, Rundung, Haptik, Startseite und drei Farbschemata
