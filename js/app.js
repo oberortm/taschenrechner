@@ -5,7 +5,7 @@ import { CATEGORIES, category, setRates, unitIn } from './units.js';
 import { evaluateNotes } from './notes.js';
 import { GLYPHS, ICONS } from './icons.js';
 import { settings, setSetting, history, read, write, clearAll } from './store.js';
-import { LINKS, ANDERE_APPS } from './config.js';
+import { LINKS, ANDERE_APPS, MEDIENINHABER } from './config.js';
 
 const $ = id => document.getElementById(id);
 const main = $('main');
@@ -492,7 +492,9 @@ const SETTINGS = {
       wipe.textContent = 'Wirklich alles löschen? Das geht nicht rückgängig.';
     } }, 'Alle Daten löschen');
     return textView('Über', [
-      h('p', {}, 'Ein Taschenrechner aus einem Schulprojekt. Gratis und Open Source.'),
+      h('p', {}, 'Ein minimalistischer Taschenrechner. Gratis und Open Source.'),
+      h('h2', {}, 'Offenlegung'),
+      h('p', {}, `Medieninhaber: ${MEDIENINHABER.name}, ${MEDIENINHABER.ort}`),
       h('h2', {}, 'Datenschutz'),
       h('p', {}, 'Rechnungen, Verlauf, Notizen und Einstellungen bleiben im Speicher dieses Browsers. Sie werden an niemanden geschickt. Es gibt keine Cookies, keine Werbung und keine Statistik.'),
       h('p', {}, 'Schriften und Wechselkurse liegen beim Rechner selbst. Beim Laden sieht nur der Server, auf dem er liegt, deine IP-Adresse, wie bei jeder Webseite.'),

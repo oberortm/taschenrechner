@@ -11,3 +11,6 @@ export const ANDERE_APPS = [
   { name: 'Wetter', icon: 'wetter', url: '' },
   { name: 'Radio', icon: 'radio', url: '' },
 ];
+
+// Offenlegung nach § 25 Mediengesetz, steht in der App unter „Über“.
+export const MEDIENINHABER = { name: 'oberortm', ort: 'Klagenfurt' };
