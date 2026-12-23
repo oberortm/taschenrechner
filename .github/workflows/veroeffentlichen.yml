@@ -1,0 +1,39 @@
+# Veröffentlicht den Rechner auf GitHub Pages und holt dabei die aktuellen EZB-Kurse.
+# Läuft erst, wenn im Repo die Variable PAGES_AKTIV auf true steht (siehe README).
+name: Veröffentlichen
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 16 * * 1-5' # Die EZB veröffentlicht werktags gegen 16 Uhr MEZ
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    if: vars.PAGES_AKTIV == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Wechselkurse holen (bei einem Fehler bleiben die gespeicherten Kurse)
+        run: npm run kurse
+        continue-on-error: true
+      - name: Nur die App selbst bereitstellen
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js LICENSE css js fonts data icons _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5

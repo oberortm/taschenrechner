@@ -1,0 +1,14 @@
+{
+  "name": "taschenrechner",
+  "version": "1.0.0",
+  "description": "Minimalistischer Taschenrechner als Web-App",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js",
+    "kurse": "node scripts/kurse-aktualisieren.js"
+  }
+}
