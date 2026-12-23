@@ -1,6 +1,6 @@
 # Taschenrechner
 
-Ein minimalistischer Taschenrechner als Web-App, für Handy und Laptop. Der Entwurf stammt aus einem Schulprojekt. Gratis, Open Source, ohne Tracking.
+Ein minimalistischer Taschenrechner als Web-App, für Handy und Laptop. Gratis, Open Source, ohne Tracking.
 
 **[Rechner öffnen](https://oberortm.github.io/taschenrechner/)**
 
