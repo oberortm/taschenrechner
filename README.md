@@ -2,6 +2,8 @@
 
 Ein minimalistischer Taschenrechner als Web-App, für Handy und Laptop. Der Entwurf stammt aus einem Schulprojekt. Gratis, Open Source, ohne Tracking.
 
+**[Rechner öffnen](https://oberortm.github.io/taschenrechner/)**
+
 <p>
   <img src="docs/rechner.png" width="200" alt="Einfacher Rechner">
   <img src="docs/wissenschaftlich.png" width="200" alt="Wissenschaftlicher Rechner">
@@ -44,13 +46,9 @@ Dann <http://localhost:8000> öffnen. Tests laufen mit `npm test` (Node 20 oder 
 
 ## Veröffentlichen
 
-1. **Settings → Pages → Source** auf „GitHub Actions“ stellen.
-2. **Settings → Secrets and variables → Actions → Variables** die Variable `PAGES_AKTIV` mit dem Wert `true` anlegen.
-3. Unter **Actions → Veröffentlichen** den Ablauf einmal starten.
+Jede Änderung auf `main` geht nach bestandenen Tests automatisch auf GitHub Pages online. Werktags läuft derselbe Ablauf zusätzlich, um die Wechselkurse zu erneuern.
 
-Danach geht jede Änderung auf `main` automatisch online, und die Kurse werden werktags erneuert.
-
-Vorher klären: Für Websites aus Österreich verlangt § 25 Mediengesetz eine Offenlegung mit Name und Wohnort. Sie fehlt hier absichtlich, weil dieses Repo öffentlich ist.
+In einer eigenen Kopie dieses Repos: **Settings → Pages → Source** auf „GitHub Actions“ stellen und unter **Settings → Secrets and variables → Actions → Variables** die Variable `PAGES_AKTIV` mit dem Wert `true` anlegen.
 
 ## Datenschutz
 
