@@ -36,21 +36,34 @@ main:focus { outline: none; }
 .skip:focus { top: 16px; }
 .icon { display: block; width: 26px; height: 26px; }
 
-main, #menu { width: 100%; max-width: var(--w); margin: 0 auto; }
+main { width: 100%; max-width: var(--w); margin: 0 auto; }
 
 /* Die drei Punkte */
 #dots {
   position: fixed; z-index: 2; left: 50%; bottom: max(4px, calc(8.7dvh - 22px)); width: 64px; height: 44px; margin-left: -32px;
-  display: flex; justify-content: center; align-items: center; gap: 4px;
+  display: flex; justify-content: center; align-items: center; gap: 4px; transition: opacity .3s .28s;
 }
+#dots:active { opacity: .35; transition: none; }
 #dots i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.sub #dots, .menu-open #dots { display: none; }
+.sub #dots { display: none; }
+.menu-open #dots { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 
 /* Menü */
-#menu { display: none; padding: 0 var(--side); }
-.menu-open #menu { display: flex; min-height: 100dvh; flex-direction: column; justify-content: flex-end; padding-bottom: max(56px, 9dvh); }
-.menu-open main { display: none; }
-#menu a { display: flex; align-items: center; height: min(60.7px, 9dvh); min-height: 44px; font-size: 21px; color: var(--mid); }
+/* Öffnen: Die Seite verblasst, die Einträge kommen von oben nach unten von links herein.
+   Schließen: Sie gehen von unten nach oben wieder hinaus, dann erscheint die Seite. */
+#menu {
+  position: fixed; z-index: 3; inset: 0; display: flex; max-width: var(--w); margin: 0 auto; padding: 0 var(--side) max(56px, 9dvh);
+  overflow: hidden auto; visibility: hidden; pointer-events: none; transition: visibility 0s .45s;
+}
+#menu ul { width: 100%; margin-top: auto; }
+#menu li { opacity: 0; transform: translateX(-46px); transition: opacity .2s ease-in, transform .2s ease-in; transition-delay: calc((5 - var(--i)) * 45ms); }
+main { transition: opacity .3s .28s; }
+.menu-open { overflow: hidden; }
+.menu-open #menu { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.menu-open #menu li { opacity: 1; transform: none; transition: opacity .4s ease-out, transform .4s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 80ms); }
+.menu-open main { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+#menu a:active { opacity: .4; }
+#menu a { display: flex; transition: color .15s; align-items: center; height: min(60.7px, 9dvh); min-height: 44px; font-size: 21px; color: var(--mid); }
 #menu a[aria-current] { color: var(--fg); }
 
 /* Rechner */
@@ -193,12 +206,14 @@ h1 { font: 300 24px/40px "Inter", var(--text); margin-bottom: min(37px, 4.2dvh);
 @media (min-width: 1080px) {
   body { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(var(--w), auto) minmax(240px, 1fr); }
   #dots { display: none; }
-  #menu, .menu-open #menu { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100dvh; min-height: 0; max-width: none; padding: 0 0 0 clamp(40px, 5vw, 96px); }
+  #menu, .menu-open #menu { position: sticky; inset: 0 auto auto; align-items: center; height: 100dvh; max-width: none; margin: 0; padding: 0 0 0 clamp(40px, 5vw, 96px); visibility: visible; pointer-events: auto; }
+  #menu ul { margin: 0; }
+  #menu li, .menu-open #menu li { opacity: 1; transform: none; transition: none; }
   #menu a { width: max-content; height: min(60.7px, 11dvh); }
   @media (hover: hover) { #menu a:hover { color: var(--fg); } }
   #menu.has-panel .verlauf { display: none; }
-  .menu-open main { display: revert; }
-  .menu-open main.calc, .menu-open main.notes { display: flex; }
+  .menu-open { overflow: visible; }
+  main, .menu-open main { opacity: 1; visibility: visible; transition: none; }
   .calc, .calc.is-sci { justify-content: center; padding-bottom: 0; }
   .calc.is-conv .conv-head { margin-bottom: 32px; padding-top: 0; }
   .pad.basic { grid-auto-rows: min(77.3px, 12dvh); }

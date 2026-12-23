@@ -556,9 +556,26 @@ function viewFor([a, b]) {
 }
 
 function drawMenu(active) {
-  $('menu').replaceChildren(h('ul', {}, MENU.map(([id, name]) =>
-    h('li', { class: id }, h('a', { href: `#/${id}`, 'aria-current': id === active ? 'page' : undefined }, name)))));
+  const menu = $('menu');
+  // Nur einmal aufbauen: Neue Elemente würden die Animation abbrechen.
+  if (!menu.firstChild) {
+    menu.append(h('ul', {}, MENU.map(([id, name]) => h('li', { class: id }, h('a', { href: `#/${id}` }, name)))));
+    menu.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  }
+  for (const a of menu.querySelectorAll('a')) {
+    if (a.hash === `#/${active}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
 }
+
+// Am Handy ersetzt die Auswahl das Menü im Browserverlauf. „Zurück“ führt so zur vorigen Seite statt ins Menü.
+let replacing = false;
+$('menu').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || wide.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  replacing = true;
+  location.replace(a.hash);
+});
 
 function render() {
   let r = route();
@@ -589,7 +606,8 @@ function render() {
 
 window.addEventListener('hashchange', () => {
   if (route()[0] === 'main') { main.focus(); return; }
-  cameFrom = true;
+  if (!replacing) cameFrom = true;
+  replacing = false;
   render();
   if (!isTypingTarget() && !sheet.open) {
     window.scrollTo(0, 0);
