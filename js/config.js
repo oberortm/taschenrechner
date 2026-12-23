@@ -13,4 +13,4 @@ export const ANDERE_APPS = [
 ];
 
 // Offenlegung nach § 25 Mediengesetz, steht in der App unter „Über“.
-export const MEDIENINHABER = { name: 'oberortm', ort: 'Klagenfurt' };
+export const MEDIENINHABER = { name: 'Maximilian Oberortner', ort: 'Klagenfurt' };
