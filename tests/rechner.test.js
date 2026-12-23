@@ -71,6 +71,18 @@ test('Cursor bewegen und mitten in der Zahl ändern', () => {
   assert.equal(show(type('1 2 3 left back =')), '13');
 });
 
+test('Einfügen mitten in der Eingabe multipliziert', () => {
+  const c = type('3 4 left');
+  c.press({ v: 5 });
+  assert.equal(show(c), '60');
+  assert.equal(show(type('( 1 + 2 ) 8 left back =')), '24');
+});
+
+test('Nach EE sind nur Ziffern und Minus erlaubt', () => {
+  assert.equal(line(type('2 E log ( * 3')), '2E3');
+  assert.equal(show(type('2 E - 3 =')), '0,002');
+});
+
 test('Wissenschaftlich', () => {
   assert.equal(show(type('sin 3 0 ) =', false)), '0,5');
   assert.equal(show(type('sin pi ) =')), '0');

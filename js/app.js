@@ -114,7 +114,9 @@ const KEY_NAMES = {
 const BASIC = ['C', '(', ')', '/', '7', '8', '9', '*', '4', '5', '6', '-', '1', '2', '3', '+', 'back', '0', '.', '='];
 
 function keyButton(key, content, label, extra = {}) {
-  const b = h('button', { type: 'button', class: 'key', 'data-key': key, 'aria-label': label, ...extra });
+  // Kürzel wie mc oder Rad gehören in den Namen, damit die Sprachsteuerung sie findet.
+  const name = /^\w{2,}|^m[+-]$/.test(content) ? `${content}, ${label}` : label;
+  const b = h('button', { type: 'button', class: 'key', 'data-key': key, 'aria-label': name, ...extra });
   if (content.startsWith('<')) b.innerHTML = content; else b.textContent = content;
   return b;
 }
@@ -249,7 +251,7 @@ function converterView() {
     render();
     main.querySelector('.swap')?.focus();
   }
-  const unitLink = (href, u, what) => h('a', { class: 'unit', href, 'aria-label': `${what} ${u.name}, ändern` }, u.sym);
+  const unitLink = (href, u, what) => h('a', { class: 'unit', href, 'aria-label': `${what} ${u.sym}, ${u.name}, ändern` }, u.sym);
   onKey = press;
   return {
     title: 'Umrechnen',
@@ -575,6 +577,7 @@ function render() {
   main.className = view.class;
   main.setAttribute('aria-label', view.title);
   main.replaceChildren(...view.nodes.filter(Boolean));
+  if (!main.querySelector('h1')) main.prepend(h('h1', { class: 'sr' }, view.title));
   document.title = isMenu ? 'Menü' : isHistory ? 'Verlauf' : view.title;
   drawMenu(target[0]);
   $('dots').href = isMenu ? `#/${lastView.join('/')}` : '#/menue';

@@ -19,6 +19,7 @@ const POSTFIX = new Set(['%', '!', 'sq', 'cu', 'inv', '^', 'E']);
 const OPENERS = new Set(['(', 'sqrt', 'cbrt', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'ln', 'log', 'log2']);
 const isDigit = t => typeof t === 'string' && /^\d$/.test(t);
 const isNum = t => isDigit(t) || t === '.';
+const startsValue = t => isNum(t) || typeof t === 'object' || t === 'pi' || t === 'e' || OPENERS.has(t);
 const endsValue = t => t !== undefined && (isNum(t) || typeof t === 'object' || [')', 'pi', 'e', '%', '!', 'sq', 'cu', 'inv'].includes(t));
 
 export class Calculator {
@@ -64,6 +65,10 @@ export class Calculator {
   apply(key) {
     const prev = this.prev;
     const times = () => { if (endsValue(this.prev)) this.insert('*'); };
+
+    // Nach EE folgt nur eine ganze Hochzahl, mit oder ohne Minus.
+    const afterE = prev === 'E' || (prev === 'neg' && this.tokens[this.caret - 2] === 'E');
+    if (afterE && !isDigit(key) && key !== '-' && key !== '+/-') return;
 
     if (typeof key === 'object') { times(); this.insert(key); return; }
     if (isDigit(key)) {
@@ -154,8 +159,11 @@ export class Calculator {
   source(tokens) {
     const vars = new Map();
     const src = tokens.map((t, i) => {
-      if (typeof t === 'object') { vars.set(`wert${i}`, { v: t.v, u: null, pct: false }); return ` wert${i} `; }
-      return T[t]?.src ?? t;
+      // Wer mitten in der Eingabe etwas einfügt, kann zwei Werte nebeneinander stellen. Das heißt mal.
+      const next = tokens[i + 1];
+      const times = next !== undefined && endsValue(t) && startsValue(next) && !(isNum(t) && isNum(next)) ? '*' : '';
+      if (typeof t === 'object') { vars.set(`wert${i}`, { v: t.v, u: null, pct: false }); return ` wert${i} ${times}`; }
+      return (T[t]?.src ?? t) + times;
     }).join('');
     return { src, vars };
   }
